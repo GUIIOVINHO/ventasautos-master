@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Venta de Autos</title>
+    <link rel="stylesheet" href="../src/App.css">
+ 
+</head>
+<body>
+
+    <div id="root"></div>
+    <div class="modal-acceso oculto" id="modal-acceso"></div>
+    
+    <script>
+        // Elementos del Modal
+        const btnMostrarAcceso = document.getElementById('btn-mostrar-acceso');
+        const modal = document.getElementById('modal-acceso');
+        const btnCerrar = document.getElementById('btn-cerrar-modal');
+
+        // Elementos de Pestañas
+        const tabLogin = document.getElementById('tab-login');
+        const tabRegistro = document.getElementById('tab-registro');
+        const formLogin = document.getElementById('login-form');
+        const formRegistro = document.getElementById('registro-form');
+
+        // Función para cambiar de pestaña
+        function cambiarPestana(formActivo) {
+            if (formActivo === 'login') {
+                tabLogin.classList.add('activa');
+                tabRegistro.classList.remove('activa');
+                formLogin.classList.remove('oculto');
+                formRegistro.classList.add('oculto');
+            } else {
+                tabRegistro.classList.add('activa');
+                tabLogin.classList.remove('activa');
+                formRegistro.classList.remove('oculto');
+                formLogin.classList.add('oculto');
+            }
+        }
+
+        // 1. Mostrar/Ocultar Modal
+        btnMostrarAcceso.addEventListener('click', function(e) {
+            e.preventDefault();
+            modal.classList.remove('oculto');
+            cambiarPestana('login'); // Siempre muestra el Login al abrir
+        });
+
+        btnCerrar.addEventListener('click', function() {
+            modal.classList.add('oculto');
+        });
+
+        // 2. Eventos de Pestañas
+        tabLogin.addEventListener('click', () => cambiarPestana('login'));
+        tabRegistro.addEventListener('click', () => cambiarPestana('registro'));
+    </script>
+</body>
+</html>
